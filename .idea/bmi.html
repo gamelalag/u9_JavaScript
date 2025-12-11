@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính BMI</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { max-width: 400px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        #result { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Tính chỉ số BMI</h2>
+
+    <div class="form-group">
+        <label for="weight">Cân nặng (kg):</label>
+        <input type="number" id="weight" placeholder="Ví dụ: 65">
+    </div>
+
+    <div class="form-group">
+        <label for="height">Chiều cao (cm):</label>
+        <input type="number" id="height" placeholder="Ví dụ: 170">
+    </div>
+
+    <button onclick="calculateBMI()">Tính BMI</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateBMI() {
+        // 1. Lấy dữ liệu từ ô nhập liệu HTML
+        const weightInput = document.getElementById("weight").value;
+        const heightInput = document.getElementById("height").value;
+        const resultArea = document.getElementById("result");
+
+        // Xóa kết quả cũ
+        resultArea.textContent = "";
+
+        // 2. Xác thực dữ liệu cơ bản
+        if (weightInput === "" || heightInput === "" || isNaN(weightInput) || isNaN(heightInput)) {
+            resultArea.textContent = "Vui lòng nhập số hợp lệ cho cả cân nặng và chiều cao.";
+            resultArea.style.color = "red";
+            return;
+        }
+
+        // 3. Chuyển đổi dữ liệu sang dạng số (dùng parseFloat để xử lý số thập phân)
+        const weight = parseFloat(weightInput);
+        // Chuyển chiều cao từ cm sang mét (vì công thức BMI dùng mét)
+        const heightInMeters = parseFloat(heightInput) / 100;
+
+        // 4. Tính toán BMI
+        // BMI = cân nặng / (chiều cao * chiều cao)
+        const bmi = weight / (heightInMeters * heightInMeters);
+
+        // 5. Làm tròn kết quả BMI (ví dụ: 2 chữ số thập phân)
+        const roundedBMI = bmi.toFixed(2);
+
+        // 6. Hiển thị kết quả và phân loại
+        let category = "";
+        let color = "black";
+
+        if (bmi < 18.5) {
+            category = "Thiếu cân";
+            color = "orange";
+        } else if (bmi >= 18.5 && bmi <= 24.9) {
+            category = "Bình thường";
+            color = "green";
+        } else if (bmi >= 25 && bmi <= 29.9) {
+            category = "Thừa cân";
+            color = "orange";
+        } else {
+            category = "Béo phì";
+            color = "red";
+        }
+
+        resultArea.textContent = `Chỉ số BMI của bạn là: ${roundedBMI} (${category})`;
+        resultArea.style.color = color;
+    }
+</script>
+
+</body>
+</html>
