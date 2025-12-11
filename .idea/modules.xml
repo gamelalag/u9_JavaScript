@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/u9_JavaScrip.iml" filepath="$PROJECT_DIR$/.idea/u9_JavaScrip.iml" />
+      <module fileurl="file://$PROJECT_DIR$/src/u9_JavaScrip.iml" filepath="$PROJECT_DIR$/src/u9_JavaScrip.iml" />
     </modules>
   </component>
 </project>
